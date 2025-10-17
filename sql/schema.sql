@@ -1,0 +1,13 @@
+-- schema.sql
+CREATE DATABASE IF NOT EXISTS expensetracker CHARACTER SET utf8mb4;
+USE expensetracker;
+
+CREATE TABLE IF NOT EXISTS transactions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  tx_date DATE NOT NULL,
+  category VARCHAR(50) NOT NULL,
+  description VARCHAR(255),
+  amount DECIMAL(10,2) NOT NULL,
+  type ENUM('INCOME','EXPENSE') NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
